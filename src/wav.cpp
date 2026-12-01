@@ -336,8 +336,7 @@ Wav Wav::read(const std::string& path) {
                 );
             }
             foundFmt = true;
-        }
-        else if (id == DATA_ID) {
+        } else if (id == DATA_ID) {
             if (!foundFmt) {
                 throw InvalidWav(
                     "Expected 'fmt ' chunk to appear before 'data' chunk."
@@ -418,8 +417,7 @@ Wav Wav::read(const std::string& path) {
                 }
             }
             foundData = true;
-        }
-        else {
+        } else {
             long skip = size + size % 2;
             if (std::fseek(file.get(), skip, SEEK_CUR) != 0) {
                 throw std::runtime_error(

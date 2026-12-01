@@ -247,11 +247,9 @@ struct Args {
                     std::string_view format = optarg;
                     if (format == "table") {
                         args.benchFormat = BenchFormat::TABLE;
-                    }
-                    else if (format == "json") {
+                    } else if (format == "json") {
                         args.benchFormat = BenchFormat::JSON;
-                    }
-                    else {
+                    } else {
                         std::println(
                             stderr,
                             "{}: Invalid benchmark format '{}'.\n"
@@ -300,17 +298,13 @@ struct Args {
                     std::string_view phase = optarg;
                     if (phase == "end-to-end") {
                         args.phase = Phase::END_TO_END;
-                    }
-                    else if (phase == "forward-only") {
+                    } else if (phase == "forward-only") {
                         args.phase = Phase::FORWARD_ONLY;
-                    }
-                    else if (phase == "inverse-only") {
+                    } else if (phase == "inverse-only") {
                         args.phase = Phase::INVERSE_ONLY;
-                    }
-                    else if (phase == "filter-only") {
+                    } else if (phase == "filter-only") {
                         args.phase = Phase::FILTER_ONLY;
-                    }
-                    else {
+                    } else {
                         std::println(
                             stderr,
                             "{}: Invalid benchmark phase '{}'.\n"
@@ -330,12 +324,12 @@ struct Args {
                     if (std::sscanf(optarg, "lowpass:%f", &cutoff) == 1) {
                         LowpassFilter filter = { .cutoff = cutoff };
                         args.filters.push_back(filter);
-                    }
-                    else if (std::sscanf(optarg, "highpass:%f", &cutoff) == 1) {
+                    } else if (
+                        std::sscanf(optarg, "highpass:%f", &cutoff) == 1
+                    ) {
                         HighpassFilter filter = { .cutoff = cutoff };
                         args.filters.push_back(filter);
-                    }
-                    else if (
+                    } else if (
                         std::sscanf(
                             optarg,
                             "bandpass:%f:%f",
@@ -348,8 +342,7 @@ struct Args {
                             .highCutoff = highCutoff
                         };
                         args.filters.push_back(filter);
-                    }
-                    else if (
+                    } else if (
                         std::sscanf(
                             optarg,
                             "bandstop:%f:%f",
@@ -362,8 +355,7 @@ struct Args {
                             .highCutoff = highCutoff
                         };
                         args.filters.push_back(filter);
-                    }
-                    else {
+                    } else {
                         std::println(
                             stderr,
                             "{}: Invalid filter specification '{}'.\n"
@@ -661,8 +653,7 @@ static void run_benchmark(
             "└──────┴─────────────┴─────────────┴─────────────┴────────────"
                 "─┴─────────────┘"
         );
-    }
-    else {
+    } else {
         std::println(
             "{{\n"
             "    \"warmups\": {},\n"
@@ -779,8 +770,7 @@ int main(int argc, char** argv) {
         #endif
         );
         return EXIT_SUCCESS;
-    }
-    catch (const std::exception& e) {
+    } catch (const std::exception& e) {
         std::println(stderr, "{}: {}", args.program, e.what());
         return EXIT_FAILURE;
     }
