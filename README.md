@@ -9,14 +9,14 @@ A simple, GPU-accelerated pipeline for analyzing and filtering audio signals.
 
 ## Table of Contents <!-- omit in toc -->
 
-* [Introduction](#introduction)
-* [Overview](#overview)
-* [Usage](#usage)
-  * [Prerequisites](#prerequisites)
-  * [Building the Pipeline](#building-the-pipeline)
-  * [Running the Pipeline](#running-the-pipeline)
-  * [Benchmarking the Pipeline](#benchmarking-the-pipeline)
-* [License](#license)
+- [Introduction](#introduction)
+- [Overview](#overview)
+- [Usage](#usage)
+  - [Prerequisites](#prerequisites)
+  - [Building the Pipeline](#building-the-pipeline)
+  - [Running the Pipeline](#running-the-pipeline)
+  - [Benchmarking the Pipeline](#benchmarking-the-pipeline)
+- [License](#license)
 
 ## Introduction
 
@@ -27,13 +27,13 @@ I brainstormed and ultimately came up with the idea of implementing a simple
 pipeline for analyzing and filtering audio signals. The goals of the project can
 be summarized as follows:
 
-* **Practical Application**: One of the primary objectives was to apply the
+- **Practical Application**: One of the primary objectives was to apply the
   theoretical knowledge gained from the lectures in a practical setting. This
   allowed us to deepen our understanding of concepts such as the _Discrete
   Fourier Transform_ (DFT), _Fast Fourier Transform_ (FFT), frequency analysis,
   and parallelization.
 
-* **Hardware Acceleration**: By leveraging the power of modern GPUs, we aimed to
+- **Hardware Acceleration**: By leveraging the power of modern GPUs, we aimed to
   accelerate the analysis and filtering of audio signals. This not only improved
   the performance of our pipeline, but also provided valuable insights into the
   benefits and challenges of hardware acceleration – although we didn't actually
@@ -81,7 +81,7 @@ sample rate, number of channels).
 The pipeline and its features described above are reflected in the project
 structure as follows:
 
-```plaintext
+```txt
 include/
   esap/
     audio-format.hpp  # Type for representing the format of an audio signal
@@ -139,14 +139,14 @@ The pipeline itself is implemented in C++23 and requires a C++23-compliant
 compiler (such as GCC or Clang). Because [Meson](https://mesonbuild.com/) is
 used as the build system, it must be installed on your machine as well.
 
-```shell
+```sh
 sudo dnf install meson
 ```
 
 Besides that, the pipeline depends on the following external dependencies
 (depending on which FFT implementation you want to use):
 
-* **[FFTW](https://www.fftw.org/)**: The Fastest Fourier Transform in the West
+- **[FFTW](https://www.fftw.org/)**: The Fastest Fourier Transform in the West
   (FFTW) is a popular and highly optimized library for computing FFTs in
   software (i.e., on the CPU). It is used as a reference implementation for
   benchmarking the custom FFT implementation and the GPU-based implementations.
@@ -154,11 +154,11 @@ Besides that, the pipeline depends on the following external dependencies
   (i.e., `fftw3f`) and its headers installed on your system if you want to build
   the pipeline with support for FFTW.
 
-  ```shell
+  ```sh
   sudo dnf install fftw-devel
   ```
 
-* **OpenCL**: OpenCL is a framework for writing programs that execute across
+- **OpenCL**: OpenCL is a framework for writing programs that execute across
   heterogeneous platforms, including CPUs, GPUs, and other types of specialized
   hardware. It is used to implement the GPU-based FFT implementation of the
   pipeline. The installation of OpenCL is somewhat platform-dependent, so please
@@ -169,11 +169,11 @@ Besides that, the pipeline depends on the following external dependencies
   generic interface for interacting with OpenCL implementations from different
   vendors.
 
-  ```shell
+  ```sh
   sudo dnf install opencl-headers ocl-icd ocl-icd-devel
   ```
 
-* **[VkFFT](https://github.com/DTolm/VkFFT)**: A highly-optimized header-only
+- **[VkFFT](https://github.com/DTolm/VkFFT)**: A highly-optimized header-only
   library that provides kernels for computing FFTs on GPUs. It was originally
   designed for Vulkan, but nowadays also supports OpenCL as a backend. It is
   required for the OpenCL implementation of the pipeline and is automatically
@@ -201,7 +201,7 @@ go ahead and build it from source by following these steps:
 
 1. Configure the build process:
 
-   ```shell
+   ```sh
    meson setup build
    ```
 
@@ -209,7 +209,7 @@ go ahead and build it from source by following these steps:
    FFTW as the backend. Optionally specify `--buildtype=release` to produce an
    optimized release build instead.
 
-   ```shell
+   ```sh
    meson setup build --buildtype=release
    ```
 
@@ -218,7 +218,7 @@ go ahead and build it from source by following these steps:
    > It may be a good idea to use different build directories for debug and
    > release builds (e.g., by nesting) to avoid conflicts.
    >
-   > ```shell
+   > ```sh
    > meson setup build/debug --buildtype=debug
    > meson setup build/release --buildtype=release
    > ```
@@ -228,7 +228,7 @@ go ahead and build it from source by following these steps:
    (for the FFTW implementation) or `opencl` (for the OpenCL implementation).
    The default is `fftw`, as mentioned earlier.
 
-   ```shell
+   ```sh
    meson setup build/release --buildtype=release -Dimpl=opencl
    ```
 
@@ -237,13 +237,13 @@ go ahead and build it from source by following these steps:
    > Optionally specify the `-Dnative=true` option to enable machine-specific
    > optimizations, which may improve the performance for CPU-related tasks.
    >
-   > ```shell
+   > ```sh
    > meson setup build/release --buildtype=release -Dnative=true
    > ```
 
 2. Build the pipeline:
 
-   ```shell
+   ```sh
    meson compile -C build
    ```
 
@@ -254,13 +254,13 @@ analyzing and filtering audio signals. Run the executable with the `-h` or
 `--help` option first to see a description of all available command-line
 options:
 
-```shell
+```sh
 ./build/esap -h
 ```
 
 This should produce an output like this:
 
-```plaintext
+```txt
 Usage: esap [option]... <path>
 Process a waveform audio file.
 
@@ -300,36 +300,36 @@ Explaining all combinations and interactions of the different command-line
 options is beyond the scope of this README, but the following examples should
 give you a good idea of how to use the pipeline.
 
-* To produce a spectrum for an audio signal, run the following command:
+- To produce a spectrum for an audio signal, run the following command:
 
-  ```shell
+  ```sh
   ./build/esap -s path/to/spectrum.csv path/to/input.wav
   ```
 
   The spectrum can afterwards be plotted using the [plotting
   script](scripts/plot.py):
 
-  ```shell
+  ```sh
   uv run scripts/plot.py -s path/to/spectrum.csv
   ```
 
-* To produce a spectrogram for an audio signal, run the following command:
+- To produce a spectrogram for an audio signal, run the following command:
 
-  ```shell
+  ```sh
   ./build/esap -S path/to/spectrogram.csv path/to/input.wav
   ```
 
   The spectrogram can afterwards be plotted using the [plotting
   script](scripts/plot.py):
 
-  ```shell
+  ```sh
   uv run scripts/plot.py -S path/to/spectrogram.csv
   ```
 
-* To apply a bandpass filter to an audio signal and write the processed signal
+- To apply a bandpass filter to an audio signal and write the processed signal
   to disk, run the following command:
 
-  ```shell
+  ```sh
   ./build/esap -f bandpass:300:3400 -o path/to/output.wav path/to/input.wav
   ```
 
@@ -340,7 +340,7 @@ give you a good idea of how to use the pipeline.
   > specified. For example, to apply a lowpass filter followed by a highpass
   > filter, run the following command:
   >
-  > ```shell
+  > ```sh
   > ./build/esap -f lowpass:3400 -f highpass:300 path/to/output.wav path/to/input.wav
   > ```
 
@@ -349,7 +349,7 @@ multiple operations in a single run of the pipeline. For example, to apply a
 bandpass filter and produce a spectrum and spectrogram for the processed audio,
 run the following command:
 
-```shell
+```sh
 ./build/esap -f bandpass:300:3400 -s path/to/spectrum.csv -S path/to/spectrogram.csv -o path/to/output.wav path/to/input.wav
 ```
 
@@ -366,7 +366,7 @@ The pipeline features a simple built-in benchmarking feature that allows you to
 measure the execution time of the pipeline. To take advantage of this feature,
 simply specify the `--benchmark` option anywhere in the command:
 
-```shell
+```sh
 ./build/esap --benchmark [option]... path/to/input.wav
 ```
 
@@ -376,7 +376,7 @@ application of any filters). However, you may also specify which phase of the
 pipeline to benchmark explicitly with the `--phase` option. For example, to
 benchmark only the forward transformation, run the following command:
 
-```shell
+```sh
 ./build/esap --benchmark --phase=forward-only [option]... path/to/input.wav
 ```
 
@@ -390,7 +390,7 @@ median and standard deviation of the execution time. In any case, the results of
 the benchmarking process are printed to `stdout` in a human-readable format,
 which may look something like this:
 
-```plaintext
+```txt
 Benchmark (10 warmups, 100 iterations, end-to-end):
 ┌──────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────┐
 │      │     Min     │     Max     │    Mean     │   Median    │   StdDev    │
@@ -406,7 +406,7 @@ benchmark at a time, a separate [benchmarking script](scripts/bench.py) is
 provided, which automates the benchmarking process. To execute this script, run
 the following command from the root directory of the project:
 
-```shell
+```sh
 uv run scripts/bench.py
 ```
 
