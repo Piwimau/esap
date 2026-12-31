@@ -7,6 +7,7 @@
 #include <optional>
 #include <print>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 #include "esap/audio-format.hpp"
@@ -62,7 +63,7 @@ using Option = struct option;
 static constexpr std::string VERSION = "0.1.0";
 
 /** @brief The short command-line options. */
-static constexpr char SHORT_OPTS[] = ":bf:o:s:S:hv";
+static constexpr std::string SHORT_OPTS = ":bf:o:s:S:hv";
 
 /** @brief The identifier for the `--bench-format` command-line option. */
 static constexpr int OPT_BENCH_FORMAT = 256;
@@ -237,7 +238,13 @@ struct Args {
         args.benchmark = false;
         int opt;
         while (
-            (opt = getopt_long(argc, argv, SHORT_OPTS, LONG_OPTS, nullptr)) != -1
+            (opt = getopt_long(
+                argc,
+                argv,
+                SHORT_OPTS.c_str(),
+                LONG_OPTS,
+                nullptr
+            )) != -1
         ) {
             switch (opt) {
                 case 'b':
@@ -462,43 +469,67 @@ struct Args {
                     std::println("{} {}", args.program, VERSION);
                     std::exit(EXIT_SUCCESS);
                     break;
-                case ':':
+                case ':': {
+                    std::string_view arg = argv[optind - 1];
+                    std::string option = arg.starts_with("--")
+                        ? std::string(arg)
+                        : std::format("-{}", static_cast<char>(optopt));
                     std::println(
                         stderr,
-                        "{}: Option '-{}' requires an argument.\n"
+                        "{}: Missing argument for option '{}'.\n"
                         "Try '{} --help' for more information.",
                         args.program,
-                        static_cast<char>(optopt),
+                        option,
                         args.program
                     );
                     std::exit(EXIT_FAILURE);
                     break;
-                case '?':
+                }
+                case '?': {
+                    std::string_view arg = argv[optind - 1];
+                    std::string message;
+                    if (optopt == 0) {
+                        message = std::format("Unknown option '{}'.", arg);
+                    } else if ((optopt == 'h') || (optopt == 'v')) {
+                        message = std::format(
+                            "Option '{}' takes no argument.",
+                            arg.substr(0, arg.find('='))
+                        );
+                    } else {
+                        message = std::format(
+                            "Unknown option '-{}'.",
+                            static_cast<char>(optopt)
+                        );
+                    }
                     std::println(
                         stderr,
-                        "{}: Unknown option '{}'.\n"
+                        "{}: {}\n"
                         "Try '{} --help' for more information.",
                         args.program,
-                        argv[optind - 1],
+                        message,
                         args.program
                     );
                     std::exit(EXIT_FAILURE);
                     break;
+                }
                 default:
                     std::unreachable();
             }
         }
-        if (optind >= argc) {
+        isize remaining = argc - optind;
+        if (remaining > 1) {
             std::println(
                 stderr,
-                "{}: Missing input file.\n"
+                "{}: Unexpected argument '{}'.\n"
                 "Try '{} --help' for more information.",
                 args.program,
+                argv[optind + 1],
                 args.program
             );
             std::exit(EXIT_FAILURE);
+        } else if (remaining > 0) {
+            args.input = argv[optind];
         }
-        args.input = argv[optind];
         return args;
     }
 
